@@ -41,7 +41,9 @@ gh run view <run-id> --log-failed        # logs of failed steps only
 
 ```sh
 gh pr merge <n> --repo tgcentral/flame --squash --delete-branch   # or --merge / --rebase
-git switch master && git pull
+# With --repo, gh deletes only the remote branch; clean up locally:
+git switch master && git pull --prune
+git branch -D <branch>                   # -D needed: squash-merged commits aren't ancestors of master
 ```
 
 Push to `master` → `ghcr.io/tgcentral/flame:latest` + `:sha-<short>`.
